@@ -10,6 +10,20 @@ services:
       POSTGRES_DB: ezoffer
     volumes:
       - ./postgres-data:/var/lib/postgresql/data
+  api:
+    build:
+      context: ./api-rest
+      dockerfile: Dockerfile
+    container_name: ezoffer_api
+    ports:
+      - "5000:5000"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/ezoffer?sslmode=disable
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: xulambs
+      MAPBOX_ACCESS_TOKEN: ${MAPBOX_ACCESS_TOKEN}
+    depends_on:
+      - db
   nginx:
     image: nginx:latest
     container_name: ezoffer_nginx
