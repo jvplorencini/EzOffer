@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:15
+    container_name: ezoffer_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: xulambs
+      POSTGRES_DB: ezoffer
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+  nginx:
+    image: nginx:latest
+    container_name: ezoffer_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./uploads:/usr/share/nginx/html/uploads
+    command: /bin/bash -c "mkdir -p /usr/share/nginx/html/uploads && chmod -R 777 /usr/share/nginx/html/uploads && nginx -g 'daemon off;'"

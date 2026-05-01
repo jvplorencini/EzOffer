@@ -1,0 +1,173 @@
+@startuml DIAGRAMAEZOFFER
+title Diagrama de Classes - EzOffer
+
+' ===========================
+' ENUMERAÇÕES
+' ===========================
+enum Categoria {
+    ELETRONICO
+    MOVEIS
+    ROUPAS
+    OUTROS
+}
+
+enum TaxaEntrega {
+    5
+    10
+    20
+}
+
+enum StatusEntrega {
+    COLETANDO_PEDIDO
+    EM_ROTA
+    ENTREGUE
+}
+
+enum TipoVeiculo {
+    MOTO
+    CARRO
+    BICICLETA
+}
+
+enum TipoMensagem {
+    TEXTO
+    PROPOSTA
+    IMAGEM
+}
+
+' ===========================
+' CLASSES PRINCIPAIS
+' ===========================
+
+abstract class Usuario {
+    # nomeCompleto: String
+    # cpf: String
+    # telefone: String
+    # email: String
+    # endereco: Endereco
+    # senha: String
+
+    + alterarDados(): String
+    + alterarSenha(): String
+}
+
+class Endereco {
+    - cep: String
+    - bairro: String
+    - rua: String
+    - estado: String
+    - cidade: String
+    - numero: String
+    - complemento: String
+    - coordenadas: Double[2]
+
+    + calculaDistancia(outro: Endereco): Double
+}
+
+class Produto {
+    - nome: String
+    - preco: Double
+    - status: Boolean
+    - categoria: Categoria
+    - descricao: String
+    - peso: Double
+    - altura: Double
+    - largura: Double
+    - espessura: Double
+
+    + alterarDados(): String
+    + alterarStatus(): Boolean
+}
+
+class Pedido {
+    - idPedido: int
+    - produto: Produto
+    - vendedor: UsuarioComum
+    - comprador: UsuarioComum
+    - valorAcordado: Double
+    - taxaEntrega: TaxaEntrega
+    - distancia: Double
+
+    + valorPedido(): Double
+}
+
+class Entrega {
+    - pedido: Pedido
+    - entregador: Entregador
+    - status: StatusEntrega
+    - localizacaoAtual: Endereco
+
+    + alterarStatus(): String
+    + atualizarLocalizacao(geolocation): Endereco
+}
+
+class Pagamento {
+    - pedido: Pedido
+    - data: Date
+    - valor: Double
+    - liberado: Boolean
+
+    + pagamentoLiberado(): Boolean
+}
+
+class UsuarioComum {
+    - chavePix: String
+    - anuncios: List<Produto>
+    - compras: List<Pedido>
+
+    + adicionarAnuncio(): Produto
+    + removerAnuncio(): Produto
+    + adicionarCompra(): Compra
+    + removerCompra(): Compra
+}
+
+class Entregador {
+    - cnh: String
+    - placa: String
+    - tipoVeiculo: TipoVeiculo
+}
+
+class Chat {
+    - idConversa: int
+    - comprador: UsuarioComum
+    - vendedor: UsuarioComum
+    - produto: Produto
+    - mensagens: List<Mensagem>
+    - proposta: Mensagem
+
+    + enviarMensagem(mensagem: Mensagem)
+    + criarProposta(mensagem: Mensagem)
+    + aceitarProposta()
+    + recusarProposta()
+    + encerrarConversa()
+}
+
+class Mensagem {
+    - idMensagem: int
+    - autor: UsuarioComum
+    - conteudo: String
+    - dataEnvio: Date
+    - tipo: TipoMensagem
+}
+
+' ===========================
+' HERANÇA
+' ===========================
+Usuario <|-- UsuarioComum
+Usuario <|-- Entregador
+
+' ===========================
+' RELACIONAMENTOS
+' ===========================
+UsuarioComum "1" --> "0..*" Produto : anuncia >
+Pedido "1" --> "1" Produto
+Pedido "1" --> "1" UsuarioComum : vendedor >
+Pedido "1" --> "1" UsuarioComum : comprador >
+Entrega "1" --> "1" Pedido
+Entrega "1" --> "1" Entregador
+Pagamento "1" --> "1" Pedido
+Usuario "1" --> "1" Endereco
+Chat "1" --> "0..*" Mensagem
+UsuarioComum "1" --> "0..*" Chat
+
+@enduml

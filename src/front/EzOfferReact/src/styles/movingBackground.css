@@ -1,0 +1,17 @@
+  /* Helper container: aplica posição relativa e evita overflow fora da seção */
+  .starfield-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Canvas como camada de fundo absoluta dentro do container pai */
+  #starfield,
+  .starfield-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none; /* não atrapalha cliques */
+    z-index: 0; /* o conteúdo da UI deve ter z-index maior que este */
+  }

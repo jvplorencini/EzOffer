@@ -1,0 +1,10 @@
+@media (max-width: 768px) {
+    footer{
+        flex-direction: column;
+    }
+    /*reorganizar icones de redes sociais, elas não tinham um tamanho fixo, gambiarra eu sei :(*/
+    .redes{
+        width: 120px;
+        margin-bottom: 20px;
+    }
+}

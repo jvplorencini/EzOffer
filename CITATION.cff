@@ -1,0 +1,30 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: EzOffer
+authors:
+  - family-names: Kirst Lages
+    given-names: André
+  - family-names: Henrique Figueiredo Pimenta
+    given-names: Bruno
+  - family-names: José Braga Dias
+    given-names: Filipe
+  - family-names: Porto Lorencini
+    given-names: João Vitor
+  - family-names: Maximo Duarte
+    given-names: Lucca
+  - name-suffix: Professora
+    affiliation: PUC Minas
+    family-names: Alonso Veloso
+    given-names: Eveline 
+  - name-suffix: Professora
+    affiliation: PUC Minas
+    family-names: Baroni de Carvalho
+    given-names: Juliana Amaral 
+keywords:
+  - Compra
+  - Venda
+  - Entrega
+repository-code: https://github.com/ICEI-PUC-Minas-PPLES-TI/plf-es-2025-2-ti2-1372100-ezoffer
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2025-12-11

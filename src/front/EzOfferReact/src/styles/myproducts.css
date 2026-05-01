@@ -1,0 +1,208 @@
+.mainMyProducts {
+    width: 100%;
+}
+
+.subdivMyProducts {
+    height: 0%;
+    width: 70vw;
+}
+
+.cardMyProducts {
+    padding: 5px 10px 5px 10px;
+    border: solid black 2px;
+    background-color: var(--branco);
+    border-radius: 10px;
+    width: 30%;
+}
+
+.cardProdutoMyProducts {
+    padding: 10px;
+    border: solid black 1px;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+.iconeMyProducts {
+    font-size: 25px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: var(--cinza);
+}
+
+.plusMyProducts {
+    background-color: rgb(234, 234, 234);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: solid black 1px;
+    border-radius: 10px;
+    font-size: 80px;
+    width: 321px;
+    height: 321px;
+}
+
+.verde {
+    color: var(--verde);
+}
+
+.valorEstatisticasMyProducts {
+    font-size: 24px;
+}
+
+.valorMyProducts {
+    color: var(--branco);
+    background-color: var(--verde);
+    text-align: center;
+    border-radius: 5px;
+    border: solid black 1px;
+}
+
+.nomeProdutoMyProducts {
+    margin-top: 15px;
+}
+
+.divIconePontos {
+    position: absolute;
+    text-align: center;
+    width: 60px;
+    background-color: var(--cinza-escuro);
+    font-size: 24px;
+    border-radius: 15px;
+    margin: 10px 0 0 230px;
+    cursor: pointer;
+}
+
+/* Adiciona no myproducts.css */
+
+.cardProdutoMyProducts {
+  position: relative;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px;
+  width: 280px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.cardProdutoMyProducts:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.divIconePontos {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.divIconePontos:hover {
+  background: #f5f5f5;
+}
+
+.imgProdutoMyProducts {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.nomeProdutoMyProducts {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: #333;
+  line-height: 1.3;
+}
+
+.valorMyProducts {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Status do produto */
+.status-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 5;
+}
+
+.status-ativo {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-inativo {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Popup melhorado */
+.popup-container {
+  position: absolute;
+  top: 45px;
+  right: 5px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  padding: 3px 0;
+  min-width: 140px;
+  z-index: 1000;
+  border: 1px solid #e0e0e0;
+}
+
+.popup-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.popup-item:hover {
+  background: #f8f9fa;
+}
+
+.popup-item.editar {
+  color: #007bff;
+}
+
+.popup-item.excluir {
+  color: #dc3545;
+}
+
+.popup-item i {
+  width: 16px;
+}
+
+.categoria-produto {
+  margin-top: 8px;
+}
+
+.badge-categoria {
+  background: #e9ecef;
+  color: #6c757d;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}

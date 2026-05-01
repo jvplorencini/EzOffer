@@ -1,0 +1,23 @@
+.popupContainer {
+    position: absolute;
+    height: 60px;
+    background-color: var(--branco);
+    border: solid black 1px;
+    border-radius: 10px;
+    padding: 5px;
+    width: 90px;
+    margin-top: 45px;
+    margin-left: 215px;
+}
+
+hr {
+    margin: 0;
+}
+
+.textoPopUp {
+    margin: 0;
+}
+
+.vermelho {
+    color: var(--vermelho);
+}

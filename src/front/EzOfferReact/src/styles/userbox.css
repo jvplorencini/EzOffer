@@ -1,0 +1,21 @@
+.userNavDiv, .notifNavDiv {
+    top: 70px;
+    border: solid black 3px;
+}
+
+.userNavDiv{
+    right: 10px;
+}
+
+.notifNavDiv {
+    right: 50px;
+}
+
+.userNavDivs {
+    width: 200px;
+}
+
+.userNavDivs:hover {
+    cursor: pointer;
+    background-color: var(--cinza);
+}

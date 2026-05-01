@@ -1,0 +1,126 @@
+/* pagination.css */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.pagination-container button {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 40px;
+}
+
+.pagination-container button:hover:not(:disabled) {
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
+}
+
+.pagination-container button.pagination-selected {
+    background-color: #198754;
+    color: white;
+    border-color: #198754;
+}
+
+.pagination-container button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-container .pagination-arrow {
+    font-weight: bold;
+}
+
+.pagination-container span {
+    padding: 8px 4px;
+    color: #6c757d;
+}
+
+/* Estilos de Paginação para MyProducts */
+.myproducts-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2rem;
+  padding: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 40px;
+  font-size: 0.9rem;
+}
+
+.pagination-btn:hover:not(.active) {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.pagination-btn.active {
+  background-color: #198754;
+  color: white;
+  border-color: #198754;
+}
+
+.pagination-arrow {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: bold;
+  min-width: 40px;
+}
+
+.pagination-arrow:hover:not(:disabled) {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.pagination-arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+  padding: 8px 4px;
+  color: #6c757d;
+  font-weight: bold;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 768px) {
+  .myproducts-pagination {
+    gap: 4px;
+  }
+  
+  .pagination-btn,
+  .pagination-arrow {
+    padding: 6px 10px;
+    min-width: 36px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Ajuste para o botão de adicionar em telas menores */
+@media (max-width: 576px) {
+  .plusMyProducts {
+    width: 100%;
+    margin: 1rem auto;
+  }
+}

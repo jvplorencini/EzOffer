@@ -1,0 +1,91 @@
+/*Variaveis de cor*/
+:root {
+    --verde: #3aa380;
+    --azul-escuro: #0B111F;
+    --azul: #1E3A8A;
+    --azul-claro: #3B82F6;
+    --branco: #FFFFFF;
+    --preto: #000000;
+    --cinza: #f2f3f5;
+    --cinza-escuro: #9e9e9e;
+    --vermelho: #FF615E;
+}
+
+
+/*Seletores gerais, onde seto a fonte!*/
+* {
+    margin: 0;
+    border: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+#root {
+	height: 100%;
+	background-color: var(--cinza);
+}
+
+#root {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.cursor-pointer {
+	cursor: pointer;
+}
+
+.branco {
+	color: var(--branco);
+}
+
+.bg-branco {
+	background-color: var(--branco);
+}
+
+.azul {
+	color: var(--azul);
+}
+
+.bg-azul {
+	background-color: var(--azul);
+}
+
+.verde {
+	color: var(--verde);
+}
+
+.bg-verde {
+	background-color: var(--verde);
+}
+
+.vermelho {
+	color: var(--vermelho);
+}
+
+.bg-vermelho {
+	background-color: var(--vermelho);
+}
+
+.preto {
+	color: var(--preto);
+}
+
+.bg-preto {
+	background-color: var(--preto);
+}
+
+.cinza {
+	color: var(--cinza);
+}
+
+.bg-cinza {
+	color: var(--cinza);
+}
+
+.rotate-icon {
+    transform: rotate(325deg);
+}

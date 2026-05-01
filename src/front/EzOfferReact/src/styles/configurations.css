@@ -1,0 +1,294 @@
+/* Layout principal da Minha Area */
+:root {
+    --cinza-claro: #f2f3f5;
+    --cinza-borda: #9e9e9e;
+}
+
+body {
+    background-color: var(--branco);
+}
+
+/* Avatar de perfil no header */
+.config-perfil-header {
+    width:48px;
+    height:48px;
+    border:2px solid #000;
+    background: var(--verde);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    color:#fff;
+    cursor:pointer;
+    transition: filter .2s, transform .2s;
+}
+.config-perfil-header:hover { filter:brightness(.9); transform:scale(1.03); }
+.config-perfil-header:active { transform:scale(.96); }
+
+/* Forçar avatar no canto direito do header */
+.config-perfil-wrapper-end { justify-content: flex-end !important; width: 200px; }
+
+/* Ajuste visual do botão de toggling da senha dentro do input */
+.config-input-icone button.config-toggle-vis { color:#444; }
+.config-input-icone button.config-toggle-vis i { pointer-events:none; }
+
+/* Container geral centralizado e mais espaçoso */
+.config-container-minha-area {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 60px 80px;
+    /*min-height: calc(100vh - 140px);*/
+    height: 950px;
+    background: var(--branco);
+    gap: 60px;
+}
+
+/* Sidebar maior e mais proporcional */
+.config-sidebar {
+    width: 220px;
+    border-right: 1px solid #e3e3e3;
+    padding: 20px 0 0 0;
+    background: var(--branco);
+    min-height: 100%;
+}
+
+.config-titulo-menu {
+    font-size: 24px;
+    margin: 0 0 40px 0;
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.config-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.config-menu-item {
+    font-size: 14px;
+    padding: 12px 22px 12px 28px;
+    cursor: pointer;
+    border-radius: 6px;
+    color: #4f4f4f;
+    transition: background .2s, color .2s;
+    font-weight: 500;
+    letter-spacing: .3px;
+}
+
+.config-menu-item:hover {
+    background: #f2f2f2;
+}
+
+.config-menu-item.config-active {
+    background: #f8f8f8;
+    color: #0a0a0a;
+    font-weight: 500;
+}
+
+/* Área de conteúdo central mais larga e afastada das bordas */
+.config-conteudo {
+    flex: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    background: var(--branco);
+    max-width: 980px;
+    position: relative;
+    padding-bottom: 40px;
+}
+
+.config-secao {
+    display: block;
+}
+
+.config-hidden {
+    display: none !important;
+}
+
+.config-secao h3 {
+    color: var(--verde);
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.config-subtitulo {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+}
+
+.config-danger {
+    color: var(--danger);
+}
+
+.config-descricao {
+    font-size: 14px;
+    color: #444;
+    margin: 6px 0 22px;
+}
+
+/* Layout de formulário usando flex (sem CSS Grid) */
+.config-form-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px 28px; /* vertical horizontal */
+    max-width: 100%;
+}
+
+.config-form-grid .config-campo { display:flex; flex-direction:column; }
+
+.config-form-grid label,
+.config-form-simples label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: .2px;
+}
+
+/* Larguras via flex-basis (com wrap) */
+.config-w-100 { flex: 0 0 100%; max-width:100%; }
+.config-w-80  { flex: 0 0 80%;  max-width:80%; }
+.config-w-75  { flex: 0 0 75%;  max-width:75%; }
+.config-w-66  { flex: 0 0 66.666%; max-width:66.666%; }
+.config-w-60  { flex: 0 0 60%;  max-width:60%; }
+.config-w-56  { flex: 0 0 56%;  max-width:56%; }
+.config-w-50  { flex: 0 0 47.669%; max-width:50%; }
+.config-w-40  { flex: 0 0 40%;  max-width:40%; }
+.config-w-33  { flex: 0 0 47.669%; max-width:50%; }
+.config-w-30  { flex: 0 0 30%;  max-width:30%; }
+.config-w-25  { flex: 0 0 25%;  max-width:25%; }
+.config-w-20  { flex: 0 0 21.5%;  max-width:30%; }
+.config-w-15  { flex: 0 0 15%;  max-width:15%; }
+.config-w-10  { flex: 0 0 10%;  max-width:10%; }
+
+/* Garantir que campos pequenos não encolham demais em telas muito estreitas */
+.config-form-grid .config-campo { min-width: 120px; }
+
+.config-campo input,
+.config-campo select {
+    border: 1px solid var(--cinza-borda);
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.config-campo input[disabled] {
+    background: #eee;
+    color: #666;
+}
+
+.config-campo small {
+    font-size: 11px;
+    color: #555;
+    margin-top: 6px;
+}
+
+.config-form-simples {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    max-width: 560px;
+}
+
+.config-form-simples .config-campo {
+    display: flex;
+    flex-direction: column;
+    width: 598px;
+}
+
+/* Campo com ícone (olho) embutido */
+.config-input-icone { position:relative; display:block; }
+.config-input-icone input { width:100%; padding-right:40px; }
+.config-input-icone button.config-toggle-vis {
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    background:transparent;
+    color:#555;
+    border:none;
+    font-size:18px;
+    line-height:1;
+    padding:0;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100%;
+}
+.config-input-icone button.config-toggle-vis:hover { color:#222; }
+
+.config-input-icone .config-ico-trailing {
+    position: absolute;
+    right: 8px;
+    font-size: 14px;
+    color: #777;
+}
+
+.config-linha-switch {
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.config-linha-switch input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+}
+
+.config-acoes {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 26px;
+}
+
+/* Botões estilo mockup */
+.config-btn-primario {
+    background: var(--verde);
+    color: #fff;
+    border: 2px solid #000;
+    padding: 14px 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: none;
+    min-width: 260px;
+}
+
+.config-btn-primario:hover { filter: brightness(.95); }
+
+.config-btn-perigo {
+    background: #fff;
+    color: #dc2626;
+    border: 2px solid #c9c9c9;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 18px;
+    box-shadow: none;
+    background-color: #0e0e0e;
+    min-width: 230px;
+}
+
+.config-btn-perigo:hover { background: #1f1f1f; }
+
+.config-btn-perigo:focus,
+.config-btn-primario:focus {
+    outline: 2px solid #000;
+    outline-offset: 1px;
+}
+
+hr { margin: 32px 0; border: none; border-top: 1px solid #cfcfcf; }

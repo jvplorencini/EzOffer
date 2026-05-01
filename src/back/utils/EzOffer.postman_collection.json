@@ -1,0 +1,436 @@
+{
+	"info": {
+		"_postman_id": "3cd51ed3-5e48-4260-a601-93eb6f449355",
+		"name": "EzOffer",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36671542"
+	},
+	"item": [
+		{
+			"name": "Usuario",
+			"item": [
+				{
+					"name": "Logar",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios?email=andre@gmail.com&senha=123",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "andre@gmail.com"
+								},
+								{
+									"key": "senha",
+									"value": "123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AlterarSenha",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"senhaAtual\": \"123\",\r\n    \"novaSenha\": \"321\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeletarUsuario",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Comprador",
+			"item": [
+				{
+					"name": "PegarComprador",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/compradores/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"compradores",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PegarProdutosPorComprador",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/compradores/1/produtos?page=0&size=5",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"compradores",
+								"1",
+								"produtos"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CriarComprador",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nomeCompleto\": \"Andre Kirst Lages\",\r\n    \"cpf\": \"123.123.123-11\",\r\n    \"telefone\": \"(31)98290-9090\",\r\n    \"email\": \"andra@gmail.com\",\r\n    \"senha\": \"123\",\r\n    \"endereco\": {\r\n        \"cep\": \"30310340\",\r\n        \"bairro\": \"anchieta\",\r\n        \"rua\": \"bicalho tostes\",\r\n        \"estado\": \"minas gerais\",\r\n        \"cidade\": \"bh\",\r\n        \"numero\": 300,\r\n        \"complemento\": \"apartamento\"\r\n    },\r\n    \"chavePix\": \"andre@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/compradores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"compradores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AlterarComprador",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"usuario\": {\r\n        \"nomeCompleto\": \"Andre Kirst Lagsse\",\r\n        \"cpf\": \"123.123.123-12\",\r\n        \"telefone\": \"(31)98291-9090\",\r\n        \"email\": \"andre@gmail.com\",\r\n        \"endereco\": {\r\n            \"id\": 1,\r\n            \"cep\": \"30310340\",\r\n            \"bairro\": \"anchieta\",\r\n            \"rua\": \"bicalho tostes\",\r\n            \"estado\": \"minas gerais\",\r\n            \"cidade\": \"bh\",\r\n            \"numero\": \"300\",\r\n            \"complemento\": \"apartamento\",\r\n            \"coordenada\": [\r\n                -43.922615,\r\n                -19.948849\r\n            ]\r\n        }\r\n    },\r\n    \"chavePix\": \"andre@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/compradores/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"compradores",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeletarComprador",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/compradores/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"compradores",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Entregador",
+			"item": [
+				{
+					"name": "PegarEntregador",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/entregadores/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"entregadores",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CriarEntregador",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nomeCompleto\": \"Andre Kirst Lages\",\r\n    \"cpf\": \"123.123.123-12\",\r\n    \"telefone\": \"(31)98291-9090\",\r\n    \"email\": \"andre@gmail.com\",\r\n    \"senha\": \"123\",\r\n    \"endereco\": {\r\n        \"cep\": \"30310340\",\r\n        \"bairro\": \"anchieta\",\r\n        \"rua\": \"bicalho tostes\",\r\n        \"estado\": \"minas gerais\",\r\n        \"cidade\": \"bh\",\r\n        \"numero\": 300,\r\n        \"complemento\": \"apartamento\"\r\n    },\r\n    \"chavePix\": \"andre@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/entregadores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"entregadores"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AlterarEntregador",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"usuario\": {\r\n        \"nomeCompleto\": \"Andre Kirst Lagsse\",\r\n        \"cpf\": \"123.123.123-12\",\r\n        \"telefone\": \"(31)98291-9090\",\r\n        \"email\": \"andre@gmail.com\",\r\n        \"endereco\": {\r\n            \"id\": 1,\r\n            \"cep\": \"30310340\",\r\n            \"bairro\": \"anchieta\",\r\n            \"rua\": \"bicalho tostes\",\r\n            \"estado\": \"minas gerais\",\r\n            \"cidade\": \"bh\",\r\n            \"numero\": \"300\",\r\n            \"complemento\": \"apartamento\",\r\n            \"coordenada\": [\r\n                -43.922615,\r\n                -19.948849\r\n            ]\r\n        }\r\n    },\r\n    \"chavePix\": \"andre@gmail.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/entregadores/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"entregadores",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeletarEntregador",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/entregadores/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"entregadores",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Produto",
+			"item": [
+				{
+					"name": "PegarProduto",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"Teclado muito bom\",\r\n    \"preco\": 299.90,\r\n    \"estahAtivo\": true,\r\n    \"categoria\": \"ELETRONICO\",\r\n    \"descricao\": \"Teclado bom de mais serio confia em mim.\",\r\n    \"peso\": 18.5,\r\n    \"altura\": 1.25,\r\n    \"largura\": 0.70,\r\n    \"espessura\": 0.60\r\n}\r\n"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/produtos/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CriarProduto",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "    {\r\n        \"nome\": \"Ventilador TurboMax 3\",\r\n        \"preco\": 259.90,\r\n        \"estahAtivo\": true,\r\n        \"categoria\": \"ELETRONICO\",\r\n        \"descricao\": \"Ventilador potente de 3 velocidades com rotação automática.\",\r\n        \"peso\": 3.5,\r\n        \"altura\": 0.60,\r\n        \"largura\": 0.40,\r\n        \"espessura\": 0.25\r\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/produtos/2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AlterarProduto",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nome\": \"Teclado bom\",\r\n    \"preco\": 299.9,\r\n    \"estahAtivo\": true,\r\n    \"categoria\": \"ELETRONICO\",\r\n    \"descricao\": \"Teclado bom de mais serio confia em mim.\",\r\n    \"peso\": 18.5,\r\n    \"altura\": 1.25,\r\n    \"largura\": 0.7,\r\n    \"espessura\": 0.6\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/produtos/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeletarProduto",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/produtos/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"produtos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": ""
+		}
+	]
+}

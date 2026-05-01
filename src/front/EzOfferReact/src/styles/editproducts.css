@@ -1,0 +1,4 @@
+#btnCadastrarUsuarioNovoVermelho {
+    color: var(--vermelho);
+    background-color: var(--preto);
+}
